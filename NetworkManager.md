@@ -51,7 +51,7 @@ server.run("0.0.0.0", 3000);
 auto server = raw::NetworkManager::getServer();
 
 auto router = raw::NetworkManager::getRouter();
-router.addEndpoint(raw::NetworkEndpoint("message"), [](raw::ByteArray ba) {
+router.addEndpoint(raw::NetworkEndpoint("message", [](raw::ByteArray ba) {
   raw::TextMessage msg;
   msg.unpack(ba);
   if (msg.isValid()) {
@@ -62,5 +62,5 @@ router.addEndpoint(raw::NetworkEndpoint("message"), [](raw::ByteArray ba) {
   }
 
   return ByteArray();
-});
+}));
 ```
