@@ -22,6 +22,8 @@ client2.connect(pull);
 Для отправки данных используются два метода `send` и `sendConfirm`. Метод `send` отправляет данные не заботясь о том дойдут, они до потребителя или нет, а `sendConfirm` ожидает пакета подтверждения на отправленные данные. На вход данные методы принимают либо `ByteArray` либо `Serializer&`.
 
 ```cpp
+client.connect("192.168.0.1", 3000);
+
 raw::TextMessage msg;
 msg.setTime(1000);
 msg.setText("hello");
@@ -84,5 +86,17 @@ server.run("0.0.0.0", 3000);
 Пример подключения к широковещательному домену и отправки сообщений.
 
 ```cpp
+auto client = raw::NetworkManager::getClient();
 
+client.connect("192.168.0.1", 3000);
+
+raw::TextMessage msg;
+msg.setTime(1000);
+msg.setText("hello");
+
+client.sendDomainConfirm("local1", msg, [](raw::NetworkError err) {
+  if (err.type() != raw::NetworkError::NO_ERROR) {
+    std::cout << err.what() << std::endl;  
+  }
+}); 
 ```
